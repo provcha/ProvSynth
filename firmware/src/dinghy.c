@@ -106,7 +106,7 @@ static void app_audio(int32_t *out, uint32_t n)
         click_ph += click_inc;
         s = sine(click_ph) * (int32_t)click_left / 1060;   /* (fades out) */
         out[2u * i] += 0;
-        out[2u * i + 1u] += s;
+        out[2u * i + 1u] += 0;
         click_left--;
     }
 }
