@@ -63,7 +63,7 @@ static int32_t square(uint32_t ph)
 static int32_t something(uint32_t ph)
 {
     int32_t x = (int32_t)ph >> 16, ax = x < 0 ? -x : x, y, ay;
-    y = x * x;
+    y = x * x * x;
     return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
 }
 
