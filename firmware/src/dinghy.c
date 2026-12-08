@@ -53,9 +53,11 @@ static int32_t sine(uint32_t ph)                /* a full cycle over 2^32 -> -32
     return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
 }
 
-static int32_t something(uint32_t ph)                /* a full cycle over 2^32 -> -32767..32767 (a refined parabola, ~0.1 %) */
+static int32_t something(uint32_t ph)
 {
-    return 32767;
+    int32_t x = (int32_t)ph >> 16, ax = x < 0 ? -x : x, y, ay;
+    y = x;
+    return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
 }
 
 /* 24 times a quarter while the transport runs (kit_clock.h, in the ISR): a beat clicks, the bar's first one higher */
@@ -99,7 +101,7 @@ static void app_audio(int32_t *out, uint32_t n)
             else if (amp > g) { amp -= 6; if (amp < g) amp = g; }    /* release ~45 ms */
             ph += step;
             // s = (((sine(ph) * amp) >> 15) * vol) >> 15;
-            s = (((ph * amp) >> 15) * vol) >> 15;
+            s = (((something(ph) * amp) >> 15) * vol) >> 15;
             out[2u * i] += s;                   /* L */
             out[2u * i + 1u] += s;              /* R */
         }
