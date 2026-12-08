@@ -53,10 +53,17 @@ static int32_t sine(uint32_t ph)                /* a full cycle over 2^32 -> -32
     return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
 }
 
-static int32_t something(uint32_t ph)
+static int32_t square(uint32_t ph)
 {
     int32_t x = (int32_t)ph >> 16, ax = x < 0 ? -x : x, y, ay;
     y = x;
+    return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
+}
+
+static int32_t something(uint32_t ph)
+{
+    int32_t x = (int32_t)ph >> 16, ax = x < 0 ? -x : x, y, ay;
+    y = x * x;
     return y > 32767 ? 32767 : y < -32767 ? -32767 : y;
 }
 
@@ -218,7 +225,7 @@ static char *put_bpm(char *p, uint32_t bpm10)
 static void draw_head(void)
 {
     lcd_fill(0, 0, 240, 240, C_BLACK);
-    draw_text_box(0, 18, 240, &FONT_L, APP_NAME, C_ACC, 1);
+    draw_text_box(0, 18, 240, &FONT_L, "あ!", C_ACC, 1);
     draw_text_box(0, 52, 240, &FONT_S, "a sine to build on  v" APP_VER, C_OFF, 1);
 }
 
